@@ -3,10 +3,1695 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome</title>
+    <title>Qumarg Systems | Next-Generation Quantum Amplifiers</title>
+    <meta name="description" content="Leading quantum amplifier technology for superconducting quantum computing. JPAs and TWPAs engineered for quantum-limited performance.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #0A0E1A;
+            --accent: #00D4FF;
+            --accent-warm: #6C5CE7;
+            --accent-glow: #00FFD1;
+            --surface: #0D1117;
+            --surface-light: #161B22;
+            --surface-card: #1C2333;
+            --text: #E6EDF3;
+            --text-dim: #8B949E;
+            --text-bright: #FFFFFF;
+            --border: rgba(0, 212, 255, 0.12);
+            --border-warm: rgba(108, 92, 231, 0.2);
+            --gradient-hero: linear-gradient(135deg, #0A0E1A 0%, #0D1B2A 40%, #1B2838 100%);
+            --gradient-accent: linear-gradient(135deg, #00D4FF 0%, #6C5CE7 100%);
+            --gradient-card: linear-gradient(145deg, #1C2333 0%, #141A26 100%);
+            --glow-cyan: 0 0 30px rgba(0, 212, 255, 0.3);
+            --glow-purple: 0 0 30px rgba(108, 92, 231, 0.3);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 14, 26, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.4s ease;
+        }
+        .navbar.scrolled {
+            background: rgba(10, 14, 26, 0.95);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+        }
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-bright);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .logo-mark {
+            width: 32px;
+            height: 32px;
+            background: var(--gradient-accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+        .nav-link {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-link:hover { color: var(--accent); }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-accent);
+            transition: width 0.3s;
+            border-radius: 2px;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        .btn {
+            padding: 0.65rem 1.6rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 0.3px;
+        }
+        .btn-primary {
+            background: var(--gradient-accent);
+            color: var(--primary);
+            box-shadow: var(--glow-cyan);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 50px rgba(0, 212, 255, 0.4);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border: 1.5px solid var(--accent);
+        }
+        .btn-outline:hover {
+            background: rgba(0, 212, 255, 0.08);
+            box-shadow: var(--glow-cyan);
+        }
+        .btn-white {
+            background: white;
+            color: var(--primary);
+        }
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 255, 255, 0.2);
+        }
+        .btn-ghost {
+            background: rgba(255,255,255,0.06);
+            color: var(--text);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .btn-ghost:hover {
+            background: rgba(255,255,255,0.12);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        /* ── HERO ── */
+        .hero {
+            padding: 11rem 2.5rem 7rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--gradient-hero);
+        }
+
+        /* Animated signal waveform canvas */
+        .hero-canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+        }
+
+        /* Grid overlay */
+        .hero-grid {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image:
+                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 1;
+        }
+
+        /* Floating equations */
+        .eq-float {
+            position: absolute;
+            font-family: 'JetBrains Mono', monospace;
+            color: rgba(0, 212, 255, 0.08);
+            font-size: 1.1rem;
+            z-index: 1;
+            animation: eqDrift 20s ease-in-out infinite;
+            white-space: nowrap;
+        }
+        .eq-float:nth-child(1) { top: 12%; left: 5%; animation-delay: 0s; font-size: 1.4rem; }
+        .eq-float:nth-child(2) { top: 25%; right: 8%; animation-delay: -5s; }
+        .eq-float:nth-child(3) { bottom: 30%; left: 3%; animation-delay: -10s; font-size: 0.95rem; }
+        .eq-float:nth-child(4) { bottom: 15%; right: 12%; animation-delay: -15s; font-size: 1.2rem; }
+        .eq-float:nth-child(5) { top: 55%; left: 45%; animation-delay: -8s; font-size: 0.85rem; }
+
+        @keyframes eqDrift {
+            0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.06; }
+            25% { transform: translateY(-15px) translateX(10px); opacity: 0.12; }
+            50% { transform: translateY(5px) translateX(-5px); opacity: 0.06; }
+            75% { transform: translateY(-8px) translateX(15px); opacity: 0.1; }
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 5;
+        }
+
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content { position: relative; z-index: 5; }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.45rem 1rem;
+            background: rgba(0, 212, 255, 0.08);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            color: var(--accent);
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .hero-badge::before {
+            content: '';
+            width: 6px; height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+        @keyframes badgePulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,212,255,0.4); }
+            50% { opacity: 0.6; box-shadow: 0 0 0 6px rgba(0,212,255,0); }
+        }
+
+        .hero h1 {
+            font-size: 4.2rem;
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2.5px;
+            color: var(--text-bright);
+        }
+        .hero h1 .accent-text {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+            max-width: 520px;
+        }
+        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+        /* Hero right: Amplifier Visualization */
+        .amp-viz {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .amp-viz-canvas {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0; left: 0;
+        }
+        .amp-chip {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            z-index: 2;
+        }
+        .amp-chip-inner {
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-card);
+            border: 1.5px solid var(--border);
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            box-shadow:
+                0 0 60px rgba(0, 212, 255, 0.15),
+                inset 0 1px 0 rgba(255,255,255,0.05);
+            animation: chipFloat 6s ease-in-out infinite;
+        }
+        @keyframes chipFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        .amp-chip-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--accent);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .amp-chip-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-accent);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--glow-cyan);
+        }
+        .amp-chip-icon svg {
+            width: 30px; height: 30px;
+            color: var(--primary);
+            stroke-width: 2;
+        }
+        .amp-chip-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-bright);
+        }
+
+        /* Orbiting specs */
+        .orbit-ring {
+            position: absolute;
+            border: 1px dashed rgba(0, 212, 255, 0.12);
+            border-radius: 50%;
+            animation: orbitSpin 30s linear infinite;
+        }
+        .orbit-ring:nth-child(1) { width: 320px; height: 320px; }
+        .orbit-ring:nth-child(2) { width: 420px; height: 420px; animation-duration: 45s; animation-direction: reverse; }
+        @keyframes orbitSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        .orbit-node {
+            position: absolute;
+            background: var(--surface-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.4rem 0.8rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent);
+            white-space: nowrap;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        /* ── STATS BAR ── */
+        .stats-bar {
+            background: var(--surface);
+            padding: 3.5rem 2.5rem;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .stats-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+        .stat {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 16px;
+            background: var(--gradient-card);
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        .stat:hover {
+            border-color: rgba(0, 212, 255, 0.3);
+            box-shadow: var(--glow-cyan);
+            transform: translateY(-2px);
+        }
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+        }
+
+        /* ── SECTIONS ── */
+        .section {
+            padding: 7rem 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .section-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 5rem;
+        }
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.9rem;
+            border: 1px solid var(--border);
+            color: var(--accent);
+            border-radius: 100px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        h2 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            margin-bottom: 1.2rem;
+            letter-spacing: -1.5px;
+            color: var(--text-bright);
+            line-height: 1.1;
+        }
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            line-height: 1.7;
+        }
+
+        /* ── PRODUCTS ── */
+        .products-section {
+            background: var(--surface);
+        }
+        .products-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.04) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .product-card {
+            background: var(--gradient-card);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            border: 1px solid var(--border);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gradient-accent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 212, 255, 0.25);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), var(--glow-cyan);
+        }
+        .product-card:hover::before { opacity: 1; }
+
+        .product-icon {
+            width: 64px; height: 64px;
+            background: var(--gradient-accent);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--glow-cyan);
+        }
+        .product-icon svg {
+            width: 30px; height: 30px;
+            color: var(--primary);
+            stroke-width: 2;
+        }
+        .product-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+            color: var(--text-bright);
+        }
+        .product-type {
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .product-specs { list-style: none; margin-bottom: 1.5rem; }
+        .spec {
+            padding: 0.7rem 0;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.92rem;
+        }
+        .spec-label { color: var(--text-dim); }
+        .spec-value {
+            font-weight: 600;
+            color: var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        /* Signal waveform decoration per card */
+        .product-wave {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 60px;
+            opacity: 0.06;
+            overflow: hidden;
+        }
+        .product-wave svg { width: 100%; height: 100%; }
+
+        /* ── HOW IT WORKS - Signal Chain ── */
+        .signal-chain-section {
+            background: var(--primary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .signal-chain {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            max-width: 1100px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+        .signal-step {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            flex: 1;
+            min-width: 180px;
+            position: relative;
+        }
+        .signal-step-icon {
+            width: 72px; height: 72px;
+            margin: 0 auto 1.2rem;
+            background: var(--surface-card);
+            border: 1.5px solid var(--border);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        .signal-step:hover .signal-step-icon {
+            border-color: var(--accent);
+            box-shadow: var(--glow-cyan);
+        }
+        .signal-step-icon svg {
+            width: 32px; height: 32px;
+            color: var(--accent);
+            stroke-width: 1.8;
+        }
+        .signal-step h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: var(--text-bright);
+        }
+        .signal-step p {
+            font-size: 0.82rem;
+            color: var(--text-dim);
+            line-height: 1.5;
+        }
+        .signal-arrow {
+            color: var(--accent);
+            font-size: 1.5rem;
+            opacity: 0.4;
+            flex-shrink: 0;
+            margin-top: -2rem;
+        }
+
+        /* ── TECHNOLOGY ── */
+        .tech-section {
+            background: var(--surface);
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .feature {
+            padding: 2rem;
+            background: var(--gradient-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        .feature:hover {
+            border-color: rgba(0, 212, 255, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+        .feature-icon {
+            width: 56px; height: 56px;
+            background: rgba(0, 212, 255, 0.08);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.3rem;
+            transition: all 0.3s;
+        }
+        .feature:hover .feature-icon {
+            background: var(--gradient-accent);
+            box-shadow: var(--glow-cyan);
+        }
+        .feature-icon svg {
+            width: 26px; height: 26px;
+            color: var(--accent);
+            stroke-width: 2;
+            transition: color 0.3s;
+        }
+        .feature:hover .feature-icon svg { color: var(--primary); }
+        .feature h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            color: var(--text-bright);
+        }
+        .feature p {
+            color: var(--text-dim);
+            line-height: 1.65;
+            font-size: 0.92rem;
+        }
+
+        /* ── SPECIFICATIONS TABLE ── */
+        .specs-section {
+            background: var(--primary);
+        }
+        .specs-table-wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: var(--gradient-card);
+        }
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .specs-table thead {
+            background: rgba(0, 212, 255, 0.06);
+        }
+        .specs-table th {
+            padding: 1.2rem 1.5rem;
+            text-align: left;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-family: 'JetBrains Mono', monospace;
+            border-bottom: 1px solid var(--border);
+        }
+        .specs-table td {
+            padding: 1rem 1.5rem;
+            font-size: 0.92rem;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            color: var(--text);
+        }
+        .specs-table tr:last-child td { border-bottom: none; }
+        .specs-table tr:hover td { background: rgba(0, 212, 255, 0.03); }
+        .specs-table td:first-child { font-weight: 600; color: var(--text-bright); }
+        .spec-highlight {
+            color: var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        /* ── APPLICATIONS ── */
+        .apps-section {
+            background: var(--surface);
+        }
+        .applications-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .application-card {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: var(--gradient-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            transition: all 0.4s;
+            position: relative;
+        }
+        .application-card:hover {
+            border-color: rgba(108, 92, 231, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), var(--glow-purple);
+        }
+        .application-icon {
+            width: 72px; height: 72px;
+            background: rgba(108, 92, 231, 0.1);
+            border: 1px solid rgba(108, 92, 231, 0.2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.3rem;
+            transition: all 0.3s;
+        }
+        .application-card:hover .application-icon {
+            background: linear-gradient(135deg, #6C5CE7, #00D4FF);
+            box-shadow: var(--glow-purple);
+        }
+        .application-icon svg {
+            width: 32px; height: 32px;
+            color: var(--accent-warm);
+            stroke-width: 1.8;
+            transition: color 0.3s;
+        }
+        .application-card:hover .application-icon svg { color: white; }
+        .application-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-bright);
+        }
+        .application-desc {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            line-height: 1.5;
+        }
+
+        /* ── CTA ── */
+        .cta {
+            padding: 8rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--primary);
+        }
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.08) 0%, rgba(108, 92, 231, 0.04) 40%, transparent 70%);
+            pointer-events: none;
+        }
+        .cta h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.2rem;
+        }
+        .cta p {
+            font-size: 1.15rem;
+            margin-bottom: 2.5rem;
+            color: var(--text-dim);
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+        .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--surface);
+            color: var(--text);
+            padding: 5rem 2.5rem 2rem;
+            border-top: 1px solid var(--border);
+        }
+        .footer-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+        .footer-brand {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--text-bright);
+        }
+        .footer-desc {
+            color: var(--text-dim);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-size: 0.92rem;
+        }
+        .footer-section h4 {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 0.75rem; }
+        .footer-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.92rem;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover { color: var(--accent); }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-dim);
+            font-size: 0.82rem;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            .hero-layout { grid-template-columns: 1fr; }
+            .amp-viz { display: none; }
+            .hero h1 { font-size: 3.2rem; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.4rem; letter-spacing: -1.5px; }
+            .hero { padding: 8rem 1.5rem 5rem; }
+            .section { padding: 5rem 1.5rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .products-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+            .applications-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+            h2 { font-size: 2.2rem; }
+            .cta h2 { font-size: 2.4rem; }
+            .signal-chain { flex-direction: column; }
+            .signal-arrow { transform: rotate(90deg); margin: 0; }
+            .specs-table-wrap { overflow-x: auto; }
+        }
+
+        /* ── ANIMATIONS ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+    </style>
 </head>
+
 <body>
-    <h1>Welcome</h1>
-    <p>This is the index page.</p>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-mark">Q</div>
+                Qumarg Systems
+            </a>
+            <div class="nav-links">
+                <a href="#products" class="nav-link">Products</a>
+                <a href="#signal-chain" class="nav-link">How It Works</a>
+                <a href="#technology" class="nav-link">Technology</a>
+                <a href="#specs" class="nav-link">Specifications</a>
+                <a href="#applications" class="nav-link">Applications</a>
+                <a href="#contact" class="btn btn-primary">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <canvas class="hero-canvas" id="heroCanvas"></canvas>
+        <div class="hero-grid"></div>
+
+        <!-- Floating equations -->
+        <div class="eq-float">iℏ ∂Ψ/∂t = ĤΨ</div>
+        <div class="eq-float">G(ω) = 1 + (g²/κ) · χ(ω)</div>
+        <div class="eq-float">S_added ≥ ½ ℏω</div>
+        <div class="eq-float">|ψ⟩ = α|0⟩ + β|1⟩</div>
+        <div class="eq-float">N_q = (1/2)coth(ℏω/2k_BT)</div>
+
+        <div class="container">
+            <div class="hero-layout">
+                <div class="hero-content">
+                    <div class="hero-badge">Quantum Amplifier Technology</div>
+                    <h1>Amplifying <span class="accent-text">Quantum<br>Signals</span> at the Limit</h1>
+                    <p class="hero-subtitle">
+                        Qumarg Systems engineers next-generation parametric amplifiers — JPAs and TWPAs —
+                        achieving quantum-limited noise for superconducting qubit readout.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#products" class="btn btn-primary">Explore Amplifiers</a>
+                        <a href="#specs" class="btn btn-outline">Technical Specs →</a>
+                    </div>
+                </div>
+
+                <!-- Amplifier Visualization -->
+                <div class="amp-viz">
+                    <canvas class="amp-viz-canvas" id="ampVizCanvas"></canvas>
+                    <div class="orbit-ring" style="top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+                    <div class="orbit-ring" style="top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+
+                    <div class="amp-chip">
+                        <div class="amp-chip-inner">
+                            <div class="amp-chip-label">Quantum Amplifier</div>
+                            <div class="amp-chip-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2 12h3l2-6 3 12 3-8 2 4h7"/>
+                                    <path d="M19 8l3 4-3 4" stroke-width="2.5"/>
+                                </svg>
+                            </div>
+                            <div class="amp-chip-name">TWPA-4G</div>
+                        </div>
+                    </div>
+
+                    <!-- Floating spec nodes -->
+                    <div class="orbit-node" style="top: 8%; left: 15%;">Gain: 20 dB</div>
+                    <div class="orbit-node" style="top: 20%; right: 5%;">BW: 4 GHz</div>
+                    <div class="orbit-node" style="bottom: 20%; left: 5%;">T_N &lt; 100mK</div>
+                    <div class="orbit-node" style="bottom: 8%; right: 15%;">f: 4-8 GHz</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar">
+        <div class="stats-grid">
+            <div class="stat reveal">
+                <div class="stat-value">&lt;100mK</div>
+                <div class="stat-label">Noise Temperature</div>
+            </div>
+            <div class="stat reveal reveal-delay-1">
+                <div class="stat-value">20+ dB</div>
+                <div class="stat-label">Signal Gain</div>
+            </div>
+            <div class="stat reveal reveal-delay-2">
+                <div class="stat-value">4–6 Wk</div>
+                <div class="stat-label">Lead Time</div>
+            </div>
+            <div class="stat reveal reveal-delay-3">
+                <div class="stat-value">2 Year</div>
+                <div class="stat-label">Warranty</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="section products-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-badge">Product Portfolio</div>
+                <h2>Precision Quantum Amplifiers</h2>
+                <p class="section-subtitle">
+                    From single-qubit readout to large-scale multi-qubit systems — amplifiers engineered
+                    for quantum-limited noise and maximum signal fidelity.
+                </p>
+            </div>
+
+            <div class="products-grid">
+                <!-- NB-JPA -->
+                <div class="product-card reveal">
+                    <div class="product-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12c0 0 2-4 5-4s5 8 5 8 2-4 5-4 5 4 5 4"/>
+                            <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h3 class="product-name">NB-JPA</h3>
+                    <div class="product-type">Narrow-Band Josephson Parametric Amplifier</div>
+                    <ul class="product-specs">
+                        <li class="spec">
+                            <span class="spec-label">Bandwidth</span>
+                            <span class="spec-value">10–50 MHz</span>
+                        </li>
+                        <li class="spec">
+                            <span class="spec-label">Gain</span>
+                            <span class="spec-value">20–25 dB</span>
+                        </li>
+                        <li class="spec">
+                            <span class="spec-label">Noise Temp</span>
+                            <span class="spec-value">&lt;80 mK</span>
+                        </li>
+                        <li class="spec">
+                            <span class="spec-label">Application</span>
+                            <span class="spec-value">Single Qubit</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline" style="width:100%;">Request Datasheet</a>
+                    <div class="product-wave">
+                        <svg viewBox="0 0 400 60" preserveAspectRatio="none">
+                            <path d="M0,30 Q50,0 100,30 T200,30 T300,30 T400,30" fill="none" stroke="currentColor" stroke-width="2" color="var(--accent)"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- MB-JPA -->
+                <div class="product-card reveal reveal-delay-1">
+                    <div class="product-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 8c0 0 3-3 6-3s6 6 6 6 3-3 6-3 2 3 2 3"/>
+                            <path d="M2 16c0 0 3-3 6-3s6 6 6 6 3-3 6-3 2 3 2 3"/>
+                            <circle cx="8" cy="12" r="1.5" fill="currentColor"/>
+                            <circle cx="16" cy="12" r="1.5" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h3 class="product-name">MB-JPA</h3>
+                    <div class="product-type">Medium-Band Josephson Parametric Amplifier</div>
+                    <ul class="product-specs">
+                        <li class="spec">
+                            <span class="spec-label">Bandwidth</span>
+                            <span class="spec-value">200–500 MHz</span>
+                        </li>
+                        <li class="spec">
+                            <span class="spec-label">Gain</span>
+                            <span class="spec-value">18–22 dB</span>
+                        </li>
+                        <li class="spec">
+                            <span class="spec-label">Noise Temp</span>
+                            <span class="spec-value">&lt;100 mK</span>
+                        </li>
+                        <li class="spec">
+                            <span class="spec-label">Application</span>
+                            <span class="spec-value">3–5 Qubits</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline" style="width:100%;">Request Datasheet</a>
+                    <div class="product-wave">
+                        <svg viewBox="0 0 400 60" preserveAspectRatio="none">
+                            <path d="M0,30 Q25,0 50,30 T100,30 T150,30 T200,30 T250,30 T300,30 T350,30 T400,30" fill="none" stroke="currentColor" stroke-width="2" color="var(--accent)"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- TWPA -->
+                <div class="product-card reveal reveal-delay-2">
+                    <div class="product-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12h3l2-6 3 12 3-8 2 4h7"/>
+                            <path d="M19 8l3 4-3 4" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+                    <h3 class="product-name">TWPA</h3>
+                    <div class="product-type">Traveling Wave Parametric Amplifier</div>
+                    <ul class="product-specs">
+                        <li class="spec">
+                            <span class="spec-label">Bandwidth</span>
+                            <span class="spec-value">2–4 GHz</span>
+                        </li>
+                        <li class="spec">
+                            <span class="spec-label">Gain</span>
+                            <span class="spec-value">15–20 dB</span>
+                        </li>
+                        <li class="spec">
+                            <span class="spec-label">Noise Temp</span>
+                            <span class="spec-value">&lt;150 mK</span>
+                        </li>
+                        <li class="spec">
+                            <span class="spec-label">Application</span>
+                            <span class="spec-value">10+ Qubits</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline" style="width:100%;">Request Datasheet</a>
+                    <div class="product-wave">
+                        <svg viewBox="0 0 400 60" preserveAspectRatio="none">
+                            <path d="M0,30 Q10,5 20,30 T40,30 T60,30 T80,30 T100,30 T120,30 T140,30 T160,30 T180,30 T200,30 T220,30 T240,30 T260,30 T280,30 T300,30 T320,30 T340,30 T360,30 T380,30 T400,30" fill="none" stroke="currentColor" stroke-width="2" color="var(--accent-warm)"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works: Quantum Signal Chain -->
+    <section id="signal-chain" class="section signal-chain-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-badge">How It Works</div>
+                <h2>The Quantum Readout Chain</h2>
+                <p class="section-subtitle">
+                    Quantum amplifiers sit at the heart of every superconducting qubit readout chain,
+                    amplifying fragile quantum signals while adding minimal noise.
+                </p>
+            </div>
+
+            <div class="signal-chain reveal">
+                <div class="signal-step">
+                    <div class="signal-step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="5" y="5" width="14" height="14" rx="2"/>
+                            <circle cx="12" cy="12" r="3"/>
+                            <line x1="12" y1="3" x2="12" y2="5"/>
+                            <line x1="12" y1="19" x2="12" y2="21"/>
+                            <line x1="3" y1="12" x2="5" y2="12"/>
+                            <line x1="19" y1="12" x2="21" y2="12"/>
+                        </svg>
+                    </div>
+                    <h4>Qubit Signal</h4>
+                    <p>Fragile quantum state<br>~single photon level</p>
+                </div>
+
+                <div class="signal-arrow">→</div>
+
+                <div class="signal-step">
+                    <div class="signal-step-icon" style="border-color: var(--accent); box-shadow: var(--glow-cyan);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12h3l2-6 3 12 3-8 2 4h7"/>
+                            <path d="M19 8l3 4-3 4" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+                    <h4 style="color: var(--accent);">Quantum Amplifier</h4>
+                    <p>JPA / TWPA at 10 mK<br>Adds minimal noise</p>
+                </div>
+
+                <div class="signal-arrow">→</div>
+
+                <div class="signal-step">
+                    <div class="signal-step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 3v18h18"/>
+                            <path d="M7 16l4-4 4 4 5-8" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h4>HEMT Stage</h4>
+                    <p>Further amplification<br>at 4K stage</p>
+                </div>
+
+                <div class="signal-arrow">→</div>
+
+                <div class="signal-step">
+                    <div class="signal-step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="3" width="20" height="14" rx="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21"/>
+                            <line x1="12" y1="17" x2="12" y2="21"/>
+                            <path d="M6 8h.01M9 8h.01"/>
+                        </svg>
+                    </div>
+                    <h4>Room Temp ADC</h4>
+                    <p>Digital conversion<br>& state discrimination</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology -->
+    <section id="technology" class="section tech-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-badge">Technology</div>
+                <h2>Engineering Excellence</h2>
+                <p class="section-subtitle">
+                    Built on proven Josephson junction technology and world-class fabrication infrastructure,
+                    optimized for quantum-limited performance and production reliability.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature reveal">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3" fill="currentColor" opacity="0.3"/>
+                            <ellipse cx="12" cy="12" rx="10" ry="4"/>
+                            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/>
+                            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>
+                        </svg>
+                    </div>
+                    <h3>Quantum-Limited Noise</h3>
+                    <p>Noise temperatures approaching the Heisenberg limit — the fundamental minimum set by quantum mechanics — ensuring highest fidelity qubit readout.</p>
+                </div>
+
+                <div class="feature reveal reveal-delay-1">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="4" width="16" height="16" rx="2"/>
+                            <rect x="8" y="8" width="8" height="8" fill="currentColor" opacity="0.2"/>
+                            <line x1="12" y1="2" x2="12" y2="4"/>
+                            <line x1="12" y1="20" x2="12" y2="22"/>
+                            <line x1="2" y1="12" x2="4" y2="12"/>
+                            <line x1="20" y1="12" x2="22" y2="12"/>
+                        </svg>
+                    </div>
+                    <h3>Josephson Junction Fab</h3>
+                    <p>State-of-the-art Al/AlOx/Al Josephson junction fabrication with industry-leading 65–85% yield rates across wafer-scale production.</p>
+                </div>
+
+                <div class="feature reveal reveal-delay-2">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2l8 4v6c0 5.5-3.8 10-8 11-4.2-1-8-5.5-8-11V6l8-4z"/>
+                            <path d="M9 12l2 2 4-4" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+                    <h3>Millikelvin Tested</h3>
+                    <p>Every amplifier tested at 10 mK in dilution refrigerators. Full S-parameter characterization ensures spec compliance before shipment.</p>
+                </div>
+
+                <div class="feature reveal">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>
+                            <path d="M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83"/>
+                        </svg>
+                    </div>
+                    <h3>Custom Frequency Design</h3>
+                    <p>Tailored amplifier designs for specific center frequencies, bandwidths, and impedances optimized for your quantum processor architecture.</p>
+                </div>
+
+                <div class="feature reveal reveal-delay-1">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="currentColor" opacity="0.15"/>
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                        </svg>
+                    </div>
+                    <h3>4–6 Week Delivery</h3>
+                    <p>Rapid lead times for standard configurations. On-site installation support and integration assistance across Asia-Pacific.</p>
+                </div>
+
+                <div class="feature reveal reveal-delay-2">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 3v18h18"/>
+                            <path d="M7 16l4-4 4 4 5-8" stroke-width="2"/>
+                            <circle cx="20" cy="8" r="2" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h3>Scalable Production</h3>
+                    <p>Capacity to scale from prototype units to 100+ amplifier systems, supporting the growing demands of quantum computing labs worldwide.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specifications Comparison -->
+    <section id="specs" class="section specs-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-badge">Specifications</div>
+                <h2>Amplifier Comparison</h2>
+                <p class="section-subtitle">
+                    Detailed performance specifications across our product lineup — from narrow-band
+                    precision to broadband coverage.
+                </p>
+            </div>
+
+            <div class="specs-table-wrap reveal">
+                <table class="specs-table">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>NB-JPA</th>
+                            <th>MB-JPA</th>
+                            <th>TWPA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Bandwidth</td>
+                            <td><span class="spec-highlight">10–50 MHz</span></td>
+                            <td><span class="spec-highlight">200–500 MHz</span></td>
+                            <td><span class="spec-highlight">2–4 GHz</span></td>
+                        </tr>
+                        <tr>
+                            <td>Gain</td>
+                            <td><span class="spec-highlight">20–25 dB</span></td>
+                            <td><span class="spec-highlight">18–22 dB</span></td>
+                            <td><span class="spec-highlight">15–20 dB</span></td>
+                        </tr>
+                        <tr>
+                            <td>Noise Temperature</td>
+                            <td><span class="spec-highlight">&lt;80 mK</span></td>
+                            <td><span class="spec-highlight">&lt;100 mK</span></td>
+                            <td><span class="spec-highlight">&lt;150 mK</span></td>
+                        </tr>
+                        <tr>
+                            <td>Center Frequency</td>
+                            <td><span class="spec-highlight">4–8 GHz</span></td>
+                            <td><span class="spec-highlight">4–8 GHz</span></td>
+                            <td><span class="spec-highlight">4–8 GHz</span></td>
+                        </tr>
+                        <tr>
+                            <td>Saturation Power</td>
+                            <td><span class="spec-highlight">-120 dBm</span></td>
+                            <td><span class="spec-highlight">-110 dBm</span></td>
+                            <td><span class="spec-highlight">-95 dBm</span></td>
+                        </tr>
+                        <tr>
+                            <td>Qubit Readout</td>
+                            <td>Single qubit</td>
+                            <td>3–5 qubits (mux)</td>
+                            <td>10+ qubits (mux)</td>
+                        </tr>
+                        <tr>
+                            <td>Pump Requirement</td>
+                            <td>Single tone, ~2f₀</td>
+                            <td>Single tone, ~2f₀</td>
+                            <td>Single tone</td>
+                        </tr>
+                        <tr>
+                            <td>Operating Temp</td>
+                            <td>10–20 mK</td>
+                            <td>10–20 mK</td>
+                            <td>10–20 mK</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Applications -->
+    <section id="applications" class="section apps-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-badge">Applications</div>
+                <h2>Powering Quantum Innovation</h2>
+                <p class="section-subtitle">
+                    From university research labs to commercial quantum processors — Qumarg amplifiers
+                    enable breakthrough applications across the quantum ecosystem.
+                </p>
+            </div>
+
+            <div class="applications-grid">
+                <div class="application-card reveal">
+                    <div class="application-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 18h8"/><path d="M3 22h18"/>
+                            <path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/>
+                            <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/>
+                            <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/>
+                        </svg>
+                    </div>
+                    <h4 class="application-name">Research Labs</h4>
+                    <p class="application-desc">Quantum physics research and qubit characterization</p>
+                </div>
+
+                <div class="application-card reveal reveal-delay-1">
+                    <div class="application-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="5" y="5" width="14" height="14" rx="2"/>
+                            <circle cx="12" cy="12" r="3"/>
+                            <line x1="12" y1="3" x2="12" y2="5"/>
+                            <line x1="12" y1="19" x2="12" y2="21"/>
+                            <line x1="3" y1="12" x2="5" y2="12"/>
+                            <line x1="19" y1="12" x2="21" y2="12"/>
+                        </svg>
+                    </div>
+                    <h4 class="application-name">Quantum Computing</h4>
+                    <p class="application-desc">Core readout component for superconducting QPUs</p>
+                </div>
+
+                <div class="application-card reveal reveal-delay-2">
+                    <div class="application-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/>
+                            <line x1="12" y1="8" x2="5" y2="16"/><line x1="12" y1="8" x2="19" y2="16"/>
+                            <line x1="8" y1="19" x2="16" y2="19"/>
+                        </svg>
+                    </div>
+                    <h4 class="application-name">Distributed Quantum</h4>
+                    <p class="application-desc">Networked quantum computing architectures</p>
+                </div>
+
+                <div class="application-card reveal reveal-delay-3">
+                    <div class="application-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                            <path d="M16 12a4 4 0 1 0-8 0"/>
+                            <path d="M19 12a7 7 0 1 0-14 0"/>
+                            <path d="M22 12a10 10 0 1 0-20 0"/>
+                            <line x1="12" y1="12" x2="12" y2="22"/>
+                        </svg>
+                    </div>
+                    <h4 class="application-name">Quantum Sensing</h4>
+                    <p class="application-desc">Ultra-sensitive detection and metrology</p>
+                </div>
+
+                <div class="application-card reveal">
+                    <div class="application-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 20v-8l6-4v4l6-4v4l6-4v12H2z"/>
+                            <circle cx="17" cy="8" r="3"/>
+                        </svg>
+                    </div>
+                    <h4 class="application-name">Industrial R&D</h4>
+                    <p class="application-desc">Accelerating quantum technology development</p>
+                </div>
+
+                <div class="application-card reveal reveal-delay-1">
+                    <div class="application-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 10L12 5 2 10l10 5 10-5z"/>
+                            <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/>
+                            <line x1="22" y1="10" x2="22" y2="16"/>
+                        </svg>
+                    </div>
+                    <h4 class="application-name">Universities</h4>
+                    <p class="application-desc">Quantum education and academic research</p>
+                </div>
+
+                <div class="application-card reveal reveal-delay-2">
+                    <div class="application-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+                            <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+                        </svg>
+                    </div>
+                    <h4 class="application-name">Startups</h4>
+                    <p class="application-desc">Quantum computing ventures and innovation</p>
+                </div>
+
+                <div class="application-card reveal reveal-delay-3">
+                    <div class="application-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                            <circle cx="11" cy="13" r="1" fill="currentColor"/>
+                            <circle cx="15" cy="13" r="1" fill="currentColor"/>
+                            <line x1="11" y1="13" x2="15" y2="13"/>
+                        </svg>
+                    </div>
+                    <h4 class="application-name">Cloud Quantum</h4>
+                    <p class="application-desc">Infrastructure for QCaaS platforms</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="contact" class="cta">
+        <div class="container" style="position:relative; z-index:2;">
+            <h2 class="reveal">Ready to Amplify Your <span class="accent-text">Quantum Potential</span>?</h2>
+            <p class="reveal reveal-delay-1">
+                Join leading institutions advancing superconducting quantum computing.
+                Contact our engineering team for specifications and custom solutions.
+            </p>
+            <div class="cta-buttons reveal reveal-delay-2">
+                <a href="mailto:contact@qumarg.com" class="btn btn-white">Contact Sales</a>
+                <a href="#" class="btn btn-ghost">Download Datasheet</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">Qumarg Systems</div>
+                <p class="footer-desc">
+                    Leading provider of quantum parametric amplifiers for superconducting quantum computing.
+                    Delivering quantum-limited performance with unmatched reliability.
+                </p>
+                <p class="footer-desc" style="font-size: 0.85rem;">
+                    <strong style="color: var(--text-bright);">Headquarters</strong><br>
+                    Bangalore, India<br>
+                    contact@qumarg.com
+                </p>
+            </div>
+            <div class="footer-section">
+                <h4>Products</h4>
+                <ul class="footer-links">
+                    <li><a href="#products">NB-JPA</a></li>
+                    <li><a href="#products">MB-JPA</a></li>
+                    <li><a href="#products">TWPA</a></li>
+                    <li><a href="#products">Custom Solutions</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Technology</h4>
+                <ul class="footer-links">
+                    <li><a href="#specs">Specifications</a></li>
+                    <li><a href="#technology">Documentation</a></li>
+                    <li><a href="#signal-chain">Signal Chain</a></li>
+                    <li><a href="#technology">Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Partners</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Qumarg Systems. All rights reserved. | Quantum Excellence, Delivered.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ── Navbar scroll effect ──
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // ── Smooth scrolling ──
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // ── Reveal on scroll ──
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // ── Hero Canvas: Animated Signal Waveform ──
+        (function() {
+            const canvas = document.getElementById('heroCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let w, h, t = 0;
+
+            function resize() {
+                const dpr = window.devicePixelRatio || 1;
+                const rect = canvas.parentElement.getBoundingClientRect();
+                w = rect.width;
+                h = rect.height;
+                canvas.width = w * dpr;
+                canvas.height = h * dpr;
+                canvas.style.width = w + 'px';
+                canvas.style.height = h + 'px';
+                ctx.scale(dpr, dpr);
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            function drawWave(yBase, amplitude, frequency, speed, color, lineWidth) {
+                ctx.beginPath();
+                ctx.strokeStyle = color;
+                ctx.lineWidth = lineWidth;
+                for (let x = 0; x <= w; x += 2) {
+                    const y = yBase + Math.sin((x * frequency / w) + t * speed) * amplitude;
+                    x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+            }
+
+            function animate() {
+                t += 0.02;
+                ctx.clearRect(0, 0, w, h);
+
+                // Multiple signal waves at different positions
+                drawWave(h * 0.25, 20, 12, 0.8, 'rgba(0, 212, 255, 0.06)', 1.5);
+                drawWave(h * 0.35, 30, 8, 0.5, 'rgba(108, 92, 231, 0.05)', 1);
+                drawWave(h * 0.5, 25, 15, 1.0, 'rgba(0, 212, 255, 0.04)', 1);
+                drawWave(h * 0.65, 35, 6, 0.3, 'rgba(0, 255, 209, 0.04)', 1.5);
+                drawWave(h * 0.75, 15, 20, 1.2, 'rgba(108, 92, 231, 0.03)', 1);
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+
+        // ── Amplifier Visualization Canvas: Input → Amplified Output ──
+        (function() {
+            const canvas = document.getElementById('ampVizCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let w, h, t = 0;
+
+            function resize() {
+                const dpr = window.devicePixelRatio || 1;
+                const rect = canvas.parentElement.getBoundingClientRect();
+                w = rect.width;
+                h = rect.height;
+                canvas.width = w * dpr;
+                canvas.height = h * dpr;
+                canvas.style.width = w + 'px';
+                canvas.style.height = h + 'px';
+                ctx.scale(dpr, dpr);
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            function animate() {
+                t += 0.025;
+                ctx.clearRect(0, 0, w, h);
+
+                const cx = w / 2, cy = h / 2;
+
+                // Draw concentric signal rings emanating from center
+                for (let i = 0; i < 5; i++) {
+                    const phase = (t * 0.5 + i * 0.5) % 3;
+                    const radius = 80 + phase * 80;
+                    const alpha = Math.max(0, 0.15 - phase * 0.05);
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(0, 212, 255, ${alpha})`;
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+                }
+
+                // Draw input signal (left side, small amplitude)
+                ctx.beginPath();
+                ctx.strokeStyle = 'rgba(108, 92, 231, 0.2)';
+                ctx.lineWidth = 1.5;
+                for (let x = 0; x < cx - 110; x += 2) {
+                    const y = cy + Math.sin((x * 0.05) + t * 2) * 8;
+                    x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+
+                // Draw output signal (right side, large amplitude)
+                ctx.beginPath();
+                ctx.strokeStyle = 'rgba(0, 212, 255, 0.25)';
+                ctx.lineWidth = 2;
+                for (let x = cx + 110; x < w; x += 2) {
+                    const y = cy + Math.sin((x * 0.05) + t * 2) * 35;
+                    x === cx + 110 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+    </script>
 </body>
 </html>
